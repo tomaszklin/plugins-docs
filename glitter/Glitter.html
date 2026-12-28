@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glitter & Sequin Materials</title>
+<style>
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt;
+       line-height: 1.55; color: #1a1a1a; max-width: 46em;
+       margin: 3em auto; padding: 0 1.5em; }
+h1, h2, h3, h4 { font-family: Arial, Helvetica, sans-serif; line-height: 1.25;
+                 color: #0b3d59; margin: 1.6em 0 0.5em; }
+h1 { font-size: 22pt; border-bottom: 2px solid #0b3d59; padding-bottom: 0.25em; }
+h2 { font-size: 16pt; }
+h3 { font-size: 13pt; }
+h4 { font-size: 11.5pt; }
+p { margin: 0.7em 0; }
+img { max-width: 100%; height: auto; display: block; margin: 1.2em auto;
+      border: 1px solid #d8d8d8; }
+img.banner { border: 0; margin: 1.2em 0 0.9em; }
+p.byline { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt;
+           color: #444; margin: 0 0 0.4em; }
+table { border-collapse: collapse; margin: 1.2em 0; font-size: 10pt;
+        font-family: Arial, Helvetica, sans-serif; }
+th, td { border: 1px solid #bbb; padding: 5px 9px; text-align: left;
+         vertical-align: top; }
+th { background: #eef3f7; }
+td.yes { background: #e3f3e6; color: #14622b; }
+td.no  { background: #fbe6e4; color: #8c1d18; }
+sup { font-size: 0.7em; line-height: 0; vertical-align: super; }
+code { font-family: Consolas, 'Courier New', monospace; font-size: 10pt;
+       background: #f3f3f3; padding: 1px 4px; }
+a { color: #10559a; }
+ul, ol { margin: 0.7em 0; padding-left: 1.6em; }
+li { margin: 0.25em 0; }
+nav.toc { margin: 1.5em 0 2.5em; padding: 0.5em 0 1em; border-top: 1px solid #ddd;
+          border-bottom: 1px solid #ddd; font-family: Arial, Helvetica, sans-serif;
+          font-size: 10pt; }
+nav.toc h2 { font-size: 12pt; margin: 0.6em 0 0.4em; }
+nav.toc ul { list-style: none; padding-left: 0; margin: 0; column-count: 2;
+             column-gap: 2.5em; }
+nav.toc li { margin: 0.15em 0; break-inside: avoid; }
+nav.toc a { text-decoration: none; }
+nav.toc .toc1 { padding-left: 0; font-weight: bold; }
+nav.toc .toc2 { padding-left: 1.2em; }
+nav.toc .toc3 { padding-left: 2.4em; }
+.home { font-family: Arial, Helvetica, sans-serif; font-size: 10pt;
+        margin-bottom: 1.5em; }
+
+@media print {
+  /* A screenshot split across a page break is worse than a short page, and a
+     heading stranded at the foot of one is worse still. */
+  /* A browser drops background colours when printing unless told not to, and
+     the comparison table is the one place here where the colour is the
+     content: without it every cell prints the same shade of nothing. */
+  body { margin: 0; max-width: none; font-size: 10.5pt;
+         print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  img, table, tr { break-inside: avoid; page-break-inside: avoid; }
+  h1 { break-before: page; page-break-before: page; }
+  h1:first-of-type { break-before: auto; page-break-before: auto; }
+  a { color: #10559a; text-decoration: none; }
+  .home { display: none; }
+}
+@page { margin: 18mm 16mm; }
+</style>
+</head>
+<body>
+<h1 id="glitter-sequin-materials">Glitter &amp; Sequin Materials</h1>
+<img class="banner" src="images/Glitter/banner.png" alt="Glitter &amp; Sequin Materials">
+<p class="byline">Author: <strong>Tomasz Klin</strong><br>Version: <strong>1.0</strong></p>
+<nav class="toc">
+<h2>Contents</h2>
+<ul>
+<li class="toc1"><a href="#introduction">Introduction</a></li>
+<li class="toc2"><a href="#files-in-the-pack">Files in the pack</a></li>
+<li class="toc1"><a href="#getting-started">Getting started</a></li>
+<li class="toc1"><a href="#presets">Presets</a></li>
+<li class="toc1"><a href="#adjust-the-flakes">Adjust the flakes</a></li>
+<li class="toc2"><a href="#size">Size</a></li>
+<li class="toc2"><a href="#shape">Shape</a></li>
+<li class="toc2"><a href="#tilt">Tilt</a></li>
+<li class="toc2"><a href="#coverage">Coverage</a></li>
+<li class="toc2"><a href="#color">Color</a></li>
+<li class="toc2"><a href="#roughness">Roughness</a></li>
+<li class="toc2"><a href="#repeating-patterns">Repeating patterns</a></li>
+<li class="toc2"><a href="#material-parameters">Material parameters</a></li>
+<li class="toc1"><a href="#add-glitter-to-your-material">Add glitter to your material</a></li>
+<li class="toc2"><a href="#use-two-sets-of-parameters">Use two sets of parameters</a></li>
+<li class="toc2"><a href="#limit-glitter-to-part-of-a-mesh">Limit glitter to part of a mesh</a></li>
+<li class="toc1"><a href="#make-your-own-patterns">Make your own patterns</a></li>
+<li class="toc2"><a href="#prepare-a-shape">Prepare a shape</a></li>
+<li class="toc2"><a href="#generate-a-pattern">Generate a pattern</a></li>
+<li class="toc2"><a href="#generator-settings">Generator settings</a></li>
+<li class="toc2"><a href="#combine-shapes-and-sizes">Combine shapes and sizes</a></li>
+<li class="toc2"><a href="#arrange-flakes-in-a-grid">Arrange flakes in a grid</a></li>
+<li class="toc1"><a href="#performance-and-compatibility">Performance and compatibility</a></li>
+<li class="toc2"><a href="#system-requirements-and-test-coverage">System requirements and test coverage</a></li>
+<li class="toc2"><a href="#support">Support</a></li>
+<li class="toc1"><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</nav>
+<h1 id="introduction">Introduction</h1>
+<p>Glitter &amp; Sequin Materials includes 21 material presets for glitter, sequins and snow in Unreal Engine.</p>
+<p>Each flake reflects light at a different angle. When you move the camera, different flakes catch the light. You can also see this effect when the object or a light moves. The flakes respond to all lights in the scene and become dark in shadow. The material uses no emissive light.</p>
+<p>You can apply a preset to a mesh or add glitter to an existing material with <code>MF_Glitter</code>. The pack includes 15 flake patterns and a Blueprint that can make patterns from your own shapes.</p>
+<h2 id="files-in-the-pack">Files in the pack</h2>
+<p>All paths in this table start at <code>Content/Glitter</code>.</p>
+<table>
+<tr><th>Folder</th><th>Contents</th></tr>
+<tr><td><code>Maps</code></td><td>The overview map with a generator for each of the 15 patterns.</td></tr>
+<tr><td><code>Materials</code></td><td>The master material <code>M_Glitter</code>, the function <code>MF_Glitter</code> and the example material <code>M_Glitter_OnSurface</code>.</td></tr>
+<tr><td><code>Materials/Instances</code></td><td>The 21 presets.</td></tr>
+<tr><td><code>Materials/Utility</code></td><td>Materials for the overview map and the generator only.</td></tr>
+<tr><td><code>Textures/Patterns</code></td><td>The 15 flake patterns.</td></tr>
+<tr><td><code>Textures/Shapes</code></td><td>The 10 flake shapes for the generator.</td></tr>
+<tr><td><code>Textures/BaseColor</code></td><td>Two color textures for <strong>BaseTexture</strong>.</td></tr>
+<tr><td><code>Blueprints</code></td><td>The pattern generator and the data structure for its layers.</td></tr>
+</table>
+<h1 id="getting-started">Getting started</h1>
+<p>Use Unreal Engine 5.7 or later. The pack requires no plugins or C++ code.</p>
+<ol>
+<li>Add Glitter &amp; Sequin Materials to your project.</li>
+<li>In <code>Content/Glitter</code>, open <code>Maps/Map_Glitter_Overview</code>.</li>
+<li>Choose a preset from the overview map.</li>
+<li>In <code>Materials/Instances</code>, duplicate the preset to keep the original settings.</li>
+<li>Drag the copy onto a mesh in your level.</li>
+<li>Open the copy.</li>
+<li>Select the check box next to <strong>PatternRepeats</strong>.</li>
+<li>Increase <strong>PatternRepeats</strong> for smaller flakes. Decrease it for larger flakes.</li>
+<li>Save the material instance.</li>
+</ol>
+<img src="images/Glitter/overview.jpg" alt="All 21 presets in the overview map">
+<p>The same preset can give you different flake sizes on different meshes. The size depends on the UV coordinates of each mesh.</p>
+<h1 id="presets">Presets</h1>
+<img src="images/Glitter/presets.jpg" alt="The 21 glitter presets">
+<p>Each preset name starts with <code>MI_Glitter_</code>. For example, the entry <strong>Snow</strong> refers to <code>MI_Glitter_Snow</code>. Its parent material is <code>M_Glitter_OnSurface</code>. All other presets use <code>M_Glitter</code>.</p>
+<table>
+<tr><th>Preset</th><th>Pattern</th><th>PatternRepeats</th></tr>
+<tr><td>Amber_HexagonGrid</td><td>HexagonGrid</td><td>4</td></tr>
+<tr><td>Aqua_Shards</td><td>Shards</td><td>10</td></tr>
+<tr><td>Black</td><td>Fine</td><td>30</td></tr>
+<tr><td>Blue</td><td>Fine</td><td>30</td></tr>
+<tr><td>Copper_Chunky</td><td>Chunky</td><td>10</td></tr>
+<tr><td>Coral_Sequins</td><td>Sequins</td><td>20.6</td></tr>
+<tr><td>Emerald_Leaves</td><td>Leaves</td><td>8</td></tr>
+<tr><td>Gold</td><td>Fine</td><td>30</td></tr>
+<tr><td>Gradient</td><td>Hexagons</td><td>20</td></tr>
+<tr><td>Green</td><td>Fine</td><td>30</td></tr>
+<tr><td>Ice_Snowflakes</td><td>Snowflakes</td><td>15.8</td></tr>
+<tr><td>Lime_Strips</td><td>Strips</td><td>10</td></tr>
+<tr><td>Pink_Stars</td><td>Stars</td><td>15</td></tr>
+<tr><td>Purple_Squares</td><td>Squares</td><td>15</td></tr>
+<tr><td>Red_Hearts</td><td>Hearts</td><td>10</td></tr>
+<tr><td>RoseGold</td><td>Circles</td><td>20</td></tr>
+<tr><td>Silver</td><td>Fine</td><td>30</td></tr>
+<tr><td>Silver_SquareGrid</td><td>SquareGrid</td><td>4</td></tr>
+<tr><td>Snow</td><td>Fine</td><td>20</td></tr>
+<tr><td>Teal_Cats</td><td>Cats</td><td>8</td></tr>
+<tr><td>White</td><td>Fine</td><td>30</td></tr>
+</table>
+<h1 id="adjust-the-flakes">Adjust the flakes</h1>
+<p>To edit a preset, open its material instance. To start with the default settings, right-click <code>M_Glitter</code>. Select <strong>Create Material Instance</strong>. Open the new instance.</p>
+<p>Select the check box to the left of each parameter you want to change. For switches such as <strong>RemoveTiling</strong>, use the second check box to turn the setting on or off.</p>
+<img src="images/Glitter/parameters.png" alt="Material instance with Pattern, PatternRepeats and BaseColor selected">
+<h2 id="size">Size</h2>
+<p><strong>PatternRepeats</strong> sets the number of times the pattern repeats per UV unit. If you double the value, each flake becomes half as wide and half as tall.</p>
+<img src="images/Glitter/repeats.jpg" alt="Flake size as PatternRepeats increases from 8 to 60">
+<h2 id="shape">Shape</h2>
+<p>Set <strong>Pattern</strong> to a texture from <code>Textures/Patterns</code>. You can also <a href="#make-your-own-patterns">make your own pattern</a>.</p>
+<h2 id="tilt">Tilt</h2>
+<p>When <strong>NormalDeviation</strong> is 0, all flakes lie flat. At low values, many flakes reflect light at the same time. At higher values, the angle varies more from flake to flake. Individual flashes are easier to see.</p>
+<img src="images/Glitter/tilt.jpg" alt="Flake tilt as NormalDeviation increases from 0.05 to 0.8">
+<h2 id="coverage">Coverage</h2>
+<p>Decrease <strong>Density</strong> to show more of the surface between the flakes. The lowest flakes disappear first. A value of 0.5 can leave more than half of the surface visible, depending on the pattern.</p>
+<img src="images/Glitter/density.jpg" alt="Surface coverage as Density decreases from 1 to 0.1">
+<p>In <code>M_Glitter_OnSurface</code>, the gaps show the material below the flakes. In <code>M_Glitter</code>, the gaps show a smooth surface of the same color as the flakes.</p>
+<h2 id="color">Color</h2>
+<p>For a single color, set <strong>BaseColor</strong>. For a color texture, turn on <strong>UseBaseTexture</strong>. Set <strong>BaseTexture</strong> to the texture you want to use.</p>
+<p>The color texture follows the UV coordinates of the mesh. Changes to <strong>PatternRepeats</strong> have no effect on its size. For an example, open <code>MI_Glitter_Gradient</code>.</p>
+<h2 id="roughness">Roughness</h2>
+<p>Decrease <strong>Roughness</strong> for small, bright flashes. Increase it for softer reflections. At high values, the flakes look matte.</p>
+<img src="images/Glitter/roughness.jpg" alt="Reflections as Roughness increases from 0.05 to 0.5">
+<h2 id="repeating-patterns">Repeating patterns</h2>
+<p>On large surfaces, the pattern can form a visible grid. <strong>RemoveTiling</strong> divides the surface into patches. Each patch uses a different part of the pattern. The seams follow the edges of the flakes.</p>
+<img src="images/Glitter/tiling.jpg" alt="The same surface with RemoveTiling off (left) and on (right)">
+<ul>
+<li>If you cannot see a grid on a small object, turn off <strong>RemoveTiling</strong> to reduce shader cost.</li>
+<li>To keep a regular grid, turn off <strong>RemoveTiling</strong>. It is already off in <code>MI_Glitter_Silver_SquareGrid</code> and <code>MI_Glitter_Amber_HexagonGrid</code>.</li>
+<li>If seams cut through large flakes, increase <strong>PatchSize</strong> to 1.6. Larger patches have fewer seams but can make repeats more visible.</li>
+<li>To keep the orientation of the flakes in the pattern texture, set <strong>RandomRotation</strong> to 0.</li>
+</ul>
+<h2 id="material-parameters">Material parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Default</th><th>Function</th></tr>
+<tr><td><strong>Flakes</strong></td><td></td><td></td></tr>
+<tr><td>Pattern</td><td><code>T_Glitter_Hexagons</code></td><td>Texture that defines the flake pattern.</td></tr>
+<tr><td>PatternRepeats</td><td>30</td><td>Number of pattern repeats per UV unit.</td></tr>
+<tr><td>Density</td><td>1</td><td>At 1, all flakes are visible. At 0, no flakes are visible.</td></tr>
+<tr><td>NormalDeviation</td><td>0.2</td><td>Variation in flake tilt. At 0, all flakes lie flat.</td></tr>
+<tr><td><strong>Surface</strong></td><td></td><td></td></tr>
+<tr><td>BaseColor</td><td>magenta</td><td>Flake color when <strong>UseBaseTexture</strong> is off.</td></tr>
+<tr><td>UseBaseTexture</td><td>off</td><td>Uses <strong>BaseTexture</strong> for the flake color.</td></tr>
+<tr><td>BaseTexture</td><td><code>T_Glitter_Grey</code></td><td>Color texture. This parameter is visible only when <strong>UseBaseTexture</strong> is on.</td></tr>
+<tr><td>Metallic</td><td>0.95</td><td>At 0, the flakes reflect light like a nonmetal. At 1, they reflect light like metal.</td></tr>
+<tr><td>Specular</td><td>1</td><td>Reflection strength for nonmetallic flakes. This setting has little effect at high <strong>Metallic</strong> values.</td></tr>
+<tr><td>Roughness</td><td>0.15</td><td>Surface roughness of each flake. Lower values give sharper reflections.</td></tr>
+<tr><td><strong>Tiling</strong></td><td></td><td></td></tr>
+<tr><td>RemoveTiling</td><td>on</td><td>Makes repeats less visible.</td></tr>
+<tr><td>PatchSize</td><td>0.8</td><td>Size of each patch in pattern repeats.</td></tr>
+<tr><td>RandomRotation</td><td>1</td><td>At 1, patches can rotate to any angle. At 0, they do not rotate.</td></tr>
+<tr><td>Interlock</td><td>0.33</td><td>Distance that higher flakes extend across a seam. At 0, the seam is straight. Values above 0.33 have no further effect.</td></tr>
+<tr><td><strong>Below the flakes</strong></td><td></td><td>Only in <code>M_Glitter_OnSurface</code></td></tr>
+<tr><td>SurfaceColor</td><td>light blue</td><td>Color of the surface below the flakes.</td></tr>
+<tr><td>SurfaceRoughness</td><td>0.8</td><td>Roughness of the surface below the flakes.</td></tr>
+</table>
+<h1 id="add-glitter-to-your-material">Add glitter to your material</h1>
+<p><code>MF_Glitter</code> adds flakes to the surface of an existing material. The flakes follow the normal map of the material. The function keeps the original opacity, subsurface color and ambient occlusion.</p>
+<p>The example below shows how <code>M_Glitter_OnSurface</code> supplies the base color and roughness to <code>MF_Glitter</code>.</p>
+<img src="images/Glitter/graph.png" alt="SetMaterialAttributes connected to MF_Glitter in M_Glitter_OnSurface">
+<ol>
+<li>Open your material in the Material Editor.</li>
+<li>In the <strong>Details</strong> panel, select <strong>Use Material Attributes</strong>.</li>
+<li>If your graph already supplies material attributes, go to step 6.</li>
+<li>Add a <strong>MakeMaterialAttributes</strong> node.</li>
+<li>Connect each original material input to the corresponding input on <strong>MakeMaterialAttributes</strong>.</li>
+<li>Add <code>MF_Glitter</code> to the graph.</li>
+<li>Connect the material attributes to the <strong>Material</strong> input of <code>MF_Glitter</code>.</li>
+<li>Connect <strong>Result</strong> to <strong>Material Attributes</strong> on the material output node.</li>
+<li>Apply the changes.</li>
+<li>Save the material.</li>
+<li>Open a material instance.</li>
+<li>Decrease <strong>Density</strong> until you can see the original surface between the flakes.</li>
+</ol>
+<h2 id="use-two-sets-of-parameters">Use two sets of parameters</h2>
+<p>Two <code>MF_Glitter</code> nodes in the same material share their parameters. For independent control, duplicate <code>MF_Glitter</code>. Rename the parameters in the copy. Use the copy for the second node.</p>
+<h2 id="limit-glitter-to-part-of-a-mesh">Limit glitter to part of a mesh</h2>
+<p>Use a mask to apply glitter to a logo or to details such as lips and eyelids. White areas of the mask show glitter. Black areas show the original material.</p>
+<ol>
+<li>Add a <strong>BlendMaterialAttributes</strong> node.</li>
+<li>Connect the original material attributes to <strong>A</strong>.</li>
+<li>Connect <strong>Result</strong> from <code>MF_Glitter</code> to <strong>B</strong>.</li>
+<li>Connect the mask to <strong>Alpha</strong>.</li>
+<li>Connect the output of <strong>BlendMaterialAttributes</strong> to <strong>Material Attributes</strong> on the material output node.</li>
+</ol>
+<img src="images/Glitter/mask.jpg" alt="A mask limits the glitter to the lips and eyelids">
+<p>The MetaHuman character by Epic Games is for illustration only. The pack does not include this character.</p>
+<h1 id="make-your-own-patterns">Make your own patterns</h1>
+<p>The Blueprint <code>BP_Glitter_PatternGenerator</code> creates a pattern texture in the editor. The overview map contains one generator for each pattern in the pack.</p>
+<h2 id="prepare-a-shape">Prepare a shape</h2>
+<ol>
+<li>Create a white image of 512 x 512 pixels.</li>
+<li>Put the shape in the alpha channel.</li>
+<li>Import the image into your project.</li>
+<li>Open the texture.</li>
+<li>Set <strong>Mip Gen Settings</strong> to <strong>NoMipmaps</strong>.</li>
+<li>Select <strong>Never Stream</strong>.</li>
+<li>Save the texture.</li>
+</ol>
+<h2 id="generate-a-pattern">Generate a pattern</h2>
+<p><strong>The generator overwrites the Output texture.</strong> Use a copy to keep the original pattern.</p>
+<ol>
+<li>In <code>Textures/Patterns</code>, duplicate <code>T_Glitter_Stars</code>.</li>
+<li>Give the copy a new name.</li>
+<li>Open <code>Map_Glitter_Overview</code>.</li>
+<li>In the <strong>Outliner</strong>, select <code>PatternGenerator_Stars</code>.</li>
+<li>In the <strong>Details</strong> panel, set <strong>Brush</strong> to the shape texture.</li>
+<li>Set <strong>Output</strong> to the copy of <code>T_Glitter_Stars</code>.</li>
+<li>Check that <strong>Output</strong> shows the new name.</li>
+<li>Click <strong>Generate</strong>.</li>
+<li>Save the output texture.</li>
+<li>In your material instance, set <strong>Pattern</strong> to the output texture.</li>
+</ol>
+<p>The screenshot shows the original <strong>Brush</strong> and <strong>Output</strong> settings for the star pattern.</p>
+<img src="images/Glitter/generator.png" alt="PatternGenerator_Stars with the original brush and output texture">
+<h2 id="generator-settings">Generator settings</h2>
+<table>
+<tr><th>Setting</th><th>Function</th></tr>
+<tr><td>Width, Height</td><td>Dimensions of the pattern texture in pixels.</td></tr>
+<tr><td>Size</td><td>Flake size in pixels.</td></tr>
+<tr><td>Draw Count</td><td>Number of flakes to draw.</td></tr>
+<tr><td>Output</td><td>Texture that receives the new pattern.</td></tr>
+<tr><td>Brush</td><td>White texture with the flake shape in the alpha channel.</td></tr>
+<tr><td>Seed</td><td>Starting value for random placement. The same seed and settings give the same pattern.</td></tr>
+<tr><td>Flake Layers</td><td>List of layers with separate settings for each shape or size. If the list contains a layer, the generator ignores <strong>Size</strong>, <strong>Draw Count</strong> and <strong>Brush</strong> above the list.</td></tr>
+</table>
+<h2 id="combine-shapes-and-sizes">Combine shapes and sizes</h2>
+<p>The generator draws the layers in <strong>Flake Layers</strong> in list order. Most patterns in the pack use two types of layers.</p>
+<ul>
+<li>The first layer has <strong>Gap</strong> set to 0. Flakes can overlap to cover the surface.</li>
+<li>The next layer has <strong>Gap</strong> near 0.9. The flakes overlap only slightly, so you can see their shapes.</li>
+</ul>
+<p>For examples, open <code>PatternGenerator_Chunky</code> or <code>PatternGenerator_Snowflakes</code> in the overview map.</p>
+<table>
+<tr><th>Field</th><th>Default</th><th>Function</th></tr>
+<tr><td>Brush</td><td>None</td><td>Shape texture for this layer.</td></tr>
+<tr><td>BrushGrid</td><td>1</td><td>Number of shapes per row and column in the brush. A value of 4 gives a 4 x 4 grid. The generator selects a shape at random for each flake.</td></tr>
+<tr><td>Attempts</td><td>1000</td><td>When <strong>Gap</strong> is 0, this is the number of flakes. At higher values of <strong>Gap</strong>, this is the number of positions the generator tests.</td></tr>
+<tr><td>MaxFlakes</td><td>0</td><td>Maximum number of flakes when <strong>Gap</strong> is greater than 0. A value of 0 sets no limit.</td></tr>
+<tr><td>SizeMin, SizeMax</td><td>40, 60</td><td>Minimum and maximum flake size in pixels.</td></tr>
+<tr><td>StretchMin, StretchMax</td><td>1, 1</td><td>Ratio of height to width. A ratio of 0.1 changes a square into a narrow strip.</td></tr>
+<tr><td>TiltMin, TiltMax</td><td>0, 1</td><td>Limits of flake tilt. At 0, a flake lies flat. At 1, it stands on its edge.</td></tr>
+<tr><td>TiltBias</td><td>0.5</td><td>Values above 1 move most flakes toward <strong>TiltMin</strong>. Values below 1 move them toward <strong>TiltMax</strong>.</td></tr>
+<tr><td>Gap</td><td>0</td><td>At 0, flakes can overlap freely. At 0.9, they overlap slightly. At 1, they do not touch.</td></tr>
+<tr><td>IgnoreEarlierLayers</td><td>off</td><td>When this setting is on, <strong>Gap</strong> applies only to flakes in the current layer.</td></tr>
+<tr><td>GridColumns</td><td>0</td><td>Number of columns in a regular grid. At 0, the generator puts flakes at random positions.</td></tr>
+<tr><td>GridRows</td><td>8</td><td>Number of rows in the grid.</td></tr>
+<tr><td>GridShift</td><td>0</td><td>Horizontal offset of every second row as a fraction of the column width.</td></tr>
+</table>
+<h2 id="arrange-flakes-in-a-grid">Arrange flakes in a grid</h2>
+<p>Set <strong>GridColumns</strong> to a value greater than 0. The generator puts identical flakes in an upright position and ignores <strong>Attempts</strong>, <strong>MaxFlakes</strong> and <strong>Gap</strong> for this layer. Turn off <strong>RemoveTiling</strong> in the material to keep the grid intact.</p>
+<p>For a honeycomb pattern, set <strong>GridShift</strong> to 0.5. Use an even number of rows. Multiply the number of columns by approximately 1.15 to get the number of rows. For example, <code>PatternGenerator_HexagonGrid</code> has 26 columns and 30 rows.</p>
+<h1 id="performance-and-compatibility">Performance and compatibility</h1>
+<p>Glitter adds approximately 75 pixel shader instructions to a material. If you turn off <strong>RemoveTiling</strong>, the instruction count decreases by approximately 40.</p>
+<p>Lumen traces sharp reflections on flakes with low roughness. To reduce the cost of these reflections, open the Post Process Volume. Under <strong>Lumen Reflections</strong>, set <strong>Max Roughness To Trace</strong> to 0.1.</p>
+<p>This change affects all materials in the volume. The flakes still reflect direct light, but reflections of objects can lose sharpness.</p>
+<h2 id="system-requirements-and-test-coverage">System requirements and test coverage</h2>
+<ul>
+<li>The sparkle effect requires TSR or TAA. With TSR, flakes on moving surfaces can leave short streaks.</li>
+<li>The material works without Substrate.</li>
+<li>The pack was tested on Windows. Tests did not cover mobile devices, VR, macOS, Linux or Landscape.</li>
+<li>The pack does not include the props or the character in the illustrations.</li>
+</ul>
+<h2 id="support">Support</h2>
+<p>For questions or bug reports, email <strong>tomasz.klin+glitter@gmail.com</strong>. Include your Unreal Engine version and the name of the preset or material. If possible, attach a screenshot of the problem.</p>
+<p>This manual applies to version 1.0.</p>
+<h1 id="troubleshooting">Troubleshooting</h1>
+<p><strong>The flakes are too large or too small</strong></p>
+<p>Increase <strong>PatternRepeats</strong> for smaller flakes. Decrease it for larger flakes. Adjust the value for each mesh that has a different UV scale.</p>
+<p><strong>The flakes look stretched</strong></p>
+<p>Check the UV coordinates of the mesh. Correct any stretch in the UV map where the flakes look distorted.</p>
+<p><strong>The surface does not sparkle</strong></p>
+<ol>
+<li>Make sure that direct light reaches the surface.</li>
+<li>Check that the project uses TSR or TAA.</li>
+<li>Increase <strong>NormalDeviation</strong>.</li>
+<li>Decrease <strong>Roughness</strong>.</li>
+</ol>
+<p><strong>The original surface stays hidden when I decrease Density</strong></p>
+<p>Check the parent material of the instance. <code>M_Glitter</code> has no separate surface below the flakes. Use <code>M_Glitter_OnSurface</code> or <a href="#add-glitter-to-your-material">add glitter to your material</a>.</p>
+<p><strong>Density has no effect on a custom pattern</strong></p>
+<p>Use a texture from the pattern generator. The generator stores flake height in the blue channel. <strong>Density</strong> uses this data to hide flakes. A standard normal map does not contain flake heights.</p>
+<p><strong>The generator shows &quot;Infinite loop detected&quot;</strong></p>
+<p>The generator tries to place too many flakes in one Blueprint call. Decrease <strong>Attempts</strong> in each layer. If <strong>Gap</strong> is greater than 0, start with fewer than 20,000 attempts.</p>
+<p><strong>Restore an original pattern</strong></p>
+<ol>
+<li>Open <code>Map_Glitter_Overview</code>.</li>
+<li>Select the generator for the original pattern.</li>
+<li>Make sure that the generator settings match the original settings.</li>
+<li>Check that <strong>Output</strong> identifies the texture you want to replace.</li>
+<li>Click <strong>Generate</strong>.</li>
+<li>Save the texture.</li>
+</ol>
+</body>
+</html>
